@@ -11,7 +11,7 @@ class TestMainMenuPage():
     def test_main_menu_page_loaded_correctly(self):
         assert (self.main_menu_page.is_displayed())
 
-    def test_call_component_method_start_text(self):
+    def test_call_component_method_check_button_text(self):
         text = self.main_menu_page.get_text_via_component_method()
         assert text == "Run!"
 
@@ -44,7 +44,7 @@ class TestMainMenuPage():
         mission_btn.tap()
         assert True
 
-    def close_store(self):
+    def test_close_store(self):
         assert True
 
     def test_press_leader_board_button(self):
