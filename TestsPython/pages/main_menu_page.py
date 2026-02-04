@@ -47,5 +47,9 @@ class MainMenuPage(BasePage):
             and self.character_name \
             and self.theme_name
 
+    def get_text_via_component_method(self):
+        result = self.altdriver.find_object(By.PATH, "/UICamera/Loadout/StartButton/Text")
+        return result.call_component_method("UnityEngine.UI.Text", "get_text", "UnityEngine.UI")
+
     def press_run(self):
         self.run_button.tap()
