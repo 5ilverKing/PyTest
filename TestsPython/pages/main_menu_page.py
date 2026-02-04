@@ -13,7 +13,7 @@ class MainMenuPage(BasePage):
     @property
     def store_button(self):
         return self.altdriver.wait_for_object(By.NAME, 'StoreButton', timeout=2)
-    
+
     @property
     def leader_board_button(self):
         return self.altdriver.wait_for_object(By.NAME, 'OpenLeaderboard', timeout=2)
@@ -27,7 +27,7 @@ class MainMenuPage(BasePage):
         return self.altdriver.wait_for_object(By.NAME, 'MissionButton', timeout=2)
 
     @property
-    def run_button(self):   
+    def run_button(self):
         return self.altdriver.wait_for_object(By.NAME, 'StartButton', timeout=2)
 
     @property
@@ -53,3 +53,31 @@ class MainMenuPage(BasePage):
 
     def press_run(self):
         self.run_button.tap()
+
+    def press_settings_button(self):
+        self.settings_button.tap()
+
+    def close_settings_(self):
+        result = self.altdriver.find_object(By.PATH, "/UICamera/Loadout/SettingPopup/Background/CloseButton")
+        return result.tap
+
+    def press_mission_button(self):
+        self.mission_button.tap()
+
+    def close_mission(self):
+        result = self.altdriver.find_object(By.PATH, "/UICamera/Loadout/MissionPopup/MissionBackground/CloseButton")
+        return result.tap
+
+    def press_store_button(self):
+        self.store_button.tap()
+
+    def close_store(self):
+        result = self.altdriver.find_object(By.PATH, "/Canvas/Background/Button")
+        return result.tap
+
+    def press_leader_board_button(self):
+        self.leader_board_button.tap()
+
+    def close_leader_board(self):
+        result = self.altdriver.find_object(By.PATH, "/UICamera/Leaderboard/Background/Button")
+        return result.tap
